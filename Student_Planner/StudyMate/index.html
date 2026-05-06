@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>StudyMate - منصة تنظيم الطلاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Landing Page -->
+<div class="landing-page" id="landingPage">
+    <div class="landing-content">
+        <div class="logo-icon">
+            <i class="fas fa-book-open"></i>
+            <div class="check-mark"><i class="fas fa-check"></i></div>
+        </div>
+        <h1>StudyMate</h1>
+        <p> تنظيم ذكي للدراسة</p>
+    
+    
+        <div class="button-group">
+            <button class="btn-landing" onclick="showLogin()"><i class="fas fa-sign-in-alt"></i> دخول</button>
+            <button class="btn-landing btn-register" onclick="showRegister()"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+        </div>
+    </div>
+</div>
+
+<!-- Login Page -->
+<div class="login-container" id="loginContainer" style="display: none;">
+    <div class="login-box">
+        <div class="login-header">
+            <div class="logo-icon small">
+                <i class="fas fa-book-open"></i>
+                <div class="check-mark"><i class="fas fa-check"></i></div>
+            </div>
+            <h2>تسجيل الدخول</h2>
+        </div>
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" id="username" placeholder="اسم المستخدم" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="كلمة المرور" required>
+            </div>
+            <div class="input-group">
+                <select id="userType">
+                    <option value="student">طالب</option>
+                    <option value="parent">ولي أمر</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-login"><i class="fas fa-sign-in-alt"></i> دخول</button>
+        </form>
+        <div class="login-info">
+            <p><i class="fas fa-info-circle"></i> ليس لديك حساب؟ <span class="link" onclick="showRegister()">إنشاء حساب جديد</span></p>
+            <p>📚 حسابات تجريبية: انعام / 012005 | ولي / 012005</p>
+        </div>
+        <button class="btn-back" onclick="showLanding()"><i class="fas fa-arrow-right"></i> رجوع</button>
+    </div>
+</div>
+
+<!-- Register Page -->
+<div class="register-container" id="registerContainer" style="display: none;">
+    <div class="register-box">
+        <div class="login-header">
+            <div class="logo-icon small">
+                <i class="fas fa-user-plus"></i>
+                <div class="check-mark"><i class="fas fa-check"></i></div>
+            </div>
+            <h2>إنشاء حساب جديد</h2>
+            <p>سجل الآن للاستفادة من المنصة</p>
+        </div>
+        <form id="registerForm">
+            <div class="input-group">
+                <input type="text" id="regFullName" placeholder="الاسم الكامل" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="regUsername" placeholder="اسم المستخدم" required>
+            </div>
+            <div class="input-group">
+                <input type="email" id="regEmail" placeholder="البريد الإلكتروني">
+            </div>
+            <div class="input-group">
+                <input type="password" id="regPassword" placeholder="كلمة المرور" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="regConfirmPassword" placeholder="تأكيد كلمة المرور" required>
+            </div>
+            <div class="input-group">
+                <select id="regUserType">
+                    <option value="student">طالب</option>
+                    <option value="parent">ولي أمر</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-login"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+        </form>
+        <div class="login-info">
+            <p>لديك حساب بالفعل؟ <span class="link" onclick="showLogin()">تسجيل الدخول</span></p>
+        </div>
+        <button class="btn-back" onclick="showLanding()"><i class="fas fa-arrow-right"></i> رجوع</button>
+    </div>
+</div>
+
+<!-- Main App -->
+<div class="app-container" id="appContainer">
+    <div class="sidebar" id="sidebar">
+        <div class="user-info" id="userInfo"></div>
+        <div class="nav-menu">
+            <div class="nav-link" onclick="showPage('dashboard')"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</div>
+            <div class="nav-link" id="childrenNavBtn" onclick="showPage('children')" style="display:none;"><i class="fas fa-child"></i> أطفالي</div>
+            <div class="nav-link" onclick="showPage('subjects')"><i class="fas fa-book"></i> المواد الدراسية</div>
+            <div class="nav-link" onclick="showPage('tasks')"><i class="fas fa-tasks"></i> المهام</div>
+            <div class="nav-link" onclick="showPage('exams')"><i class="fas fa-calendar-alt"></i> الامتحانات</div>
+            <div class="nav-link" onclick="showPage('statistics')"><i class="fas fa-chart-line"></i> الإحصائيات</div>
+            <div class="nav-link logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</div>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="top-navbar">
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <div class="page-title-top" id="pageTitle">لوحة التحكم</div>
+            <div class="notification-bell" id="notificationBell"><i class="fas fa-bell"></i></div>
+        </div>
+        <div id="content"></div>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <h3 id="modalTitle">تعديل</h3>
+        <input type="text" id="editInput" placeholder="العنوان">
+        <input type="date" id="editDate">
+        <div class="modal-buttons">
+            <button class="btn-primary" id="saveEditBtn">حفظ</button>
+            <button class="btn-secondary" id="cancelEditBtn">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
